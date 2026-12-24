@@ -433,6 +433,29 @@
       transform: translateY(0);
     }
 
+    .card.is-visible .brand,
+    .card.is-visible .ornament,
+    .card.is-visible .eyebrow,
+    .card.is-visible h1,
+    .card.is-visible .message,
+    .card.is-visible .year-block,
+    .card.is-visible .countdown-heading,
+    .card.is-visible .countdown,
+    .card.is-visible .actions,
+    .card.is-visible footer {
+      animation: cardRise 0.9s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .card.is-visible .brand { animation-delay: 0.12s; }
+    .card.is-visible .ornament { animation-delay: 0.22s; }
+    .card.is-visible .eyebrow { animation-delay: 0.30s; }
+    .card.is-visible h1 { animation-delay: 0.38s; }
+    .card.is-visible .message { animation-delay: 0.48s; }
+    .card.is-visible .year-block { animation-delay: 0.58s; }
+    .card.is-visible .countdown-heading { animation-delay: 0.68s; }
+    .card.is-visible .countdown { animation-delay: 0.76s; }
+    .card.is-visible .actions { animation-delay: 0.86s; }
+    .card.is-visible footer { animation-delay: 0.95s; }
 
     .brand {
       color: var(--gold-bright);
@@ -552,6 +575,7 @@
       font-size: 30px;
       font-weight: 600;
       line-height: 1;
+      transition: transform 0.25s ease, color 0.25s ease;
     }
 
     .time-unit span {
@@ -632,6 +656,11 @@
     .toast.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
 
     @keyframes introReveal {
@@ -1031,7 +1060,17 @@
       };
 
       Object.entries(values).forEach(([id, value]) => {
-        document.getElementById(id).textContent = String(value).padStart(2, "0");
+        const element = document.getElementById(id);
+        const nextValue = String(value).padStart(2, "0");
+        if (element.textContent !== nextValue) {
+          element.textContent = nextValue;
+          element.style.transform = "translateY(-3px) scale(1.08)";
+          element.style.color = "#f2dda6";
+          setTimeout(() => {
+            element.style.transform = "";
+            element.style.color = "";
+          }, 220);
+        }
       });
     }
 
