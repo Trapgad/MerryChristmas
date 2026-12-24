@@ -2,835 +2,1102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050817">
-<meta name="description" content="TRAP GAD wishes you Merry Christmas and a Happy New Year 2027!">
-<title>TRAP GAD | Christmas Experience 2026</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --gold: #f8d477;
-  --navy: #050817;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  min-height: 100vh;
-  background: var(--navy);
-  color: white;
-  font-family: 'Poppins', sans-serif;
-  overflow-x: hidden;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse at 50% 40%, #1b3158, #091329 48%, #02040c);
-}
-
-#canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* CINEMATIC INTRO */
-
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(circle,#1a2d4d,#020610 75%);
-  transition: opacity 1s, visibility 1s;
-}
-
-#intro.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.intro-content {
-  padding: 20px;
-  animation: introEnter 1.5s ease both;
-}
-
-@keyframes introEnter {
-  from { opacity: 0; transform: scale(.6); filter: blur(15px); }
-  to { opacity: 1; transform: scale(1); filter: blur(0); }
-}
-
-.crown {
-  font-size: 60px;
-  animation: float 3s infinite ease-in-out;
-}
-
-.intro-logo {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(40px,10vw,85px);
-  font-weight: 800;
-  letter-spacing: 8px;
-  background: linear-gradient(90deg,#a66b15,#fff0b5,#d6a340,#fff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.intro-subtitle {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 11px;
-  margin: 15px 0 40px;
-}
-
-.enter-btn {
-  padding: 16px 35px;
-  border: 1px solid var(--gold);
-  border-radius: 50px;
-  background: linear-gradient(120deg,#fff0b5,#c18b32);
-  color: #111;
-  font-weight: 700;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.enter-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 0 35px gold;
-}
-
-/* CHRISTMAS LIGHTS */
-
-.lights {
-  position: fixed;
-  z-index: 5;
-  top: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 5px;
-  border-top: 3px solid #a87932;
-}
-
-.bulb {
-  width: 11px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ffdc7c;
-  box-shadow: 0 0 15px currentColor;
-  animation: blink 1.5s infinite alternate;
-}
-
-.bulb:nth-child(3n) { background: #ff4545; animation-delay: .5s; }
-.bulb:nth-child(2n) { background: #53ed9b; animation-delay: 1s; }
-
-@keyframes blink {
-  to { opacity: .35; transform: scale(.7); }
-}
-
-/* SANTA FLYING */
-
-#santaFlight {
-  position: fixed;
-  top: 12%;
-  left: 0;
-  z-index: 15;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-}
-
-#santaFlight.fly {
-  opacity: 1;
-  animation: santaJourney 9s ease-in-out forwards;
-}
-
-.santa-sleigh {
-  font-size: clamp(38px,7vw,68px);
-  filter: drop-shadow(0 0 20px gold);
-  animation: sleighBounce .6s infinite alternate;
-}
-
-@keyframes santaJourney {
-  0% { transform: translateX(-120vw) translateY(40px); }
-  25% { transform: translateX(-30vw) translateY(-30px); }
-  50% { transform: translateX(20vw) translateY(10px); }
-  75% { transform: translateX(70vw) translateY(-40px); }
-  100% { transform: translateX(120vw) translateY(0); opacity: 0; }
-}
-
-@keyframes sleighBounce {
-  from { transform: rotate(-4deg); }
-  to { transform: rotate(4deg); }
-}
-
-/* MAIN WEBSITE */
-
-main {
-  position: relative;
-  z-index: 3;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 100px 18px 50px;
-}
-
-.card {
-  width: 100%;
-  max-width: 850px;
-  padding: 50px 30px;
-  text-align: center;
-  background: rgba(7,16,36,.78);
-  border: 1px solid rgba(255,215,120,.35);
-  border-radius: 25px;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 0 65px rgba(255,190,70,.09);
-  opacity: 0;
-  transform: translateY(40px);
-  transition: 1.2s ease;
-}
-
-.card.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.logo {
-  font-family: 'Cinzel', serif;
-  color: var(--gold);
-  font-size: clamp(30px,6vw,48px);
-  font-weight: 800;
-  letter-spacing: 7px;
-  text-shadow: 0 0 25px rgba(255,215,120,.7);
-}
-
-.divider {
-  width: 110px;
-  height: 2px;
-  background: linear-gradient(90deg,transparent,gold,transparent);
-  margin: 25px auto;
-}
-
-.tree {
-  font-size: clamp(65px,12vw,100px);
-  filter: drop-shadow(0 0 20px rgba(255,215,120,.5));
-  animation: float 3s infinite ease-in-out;
-}
-
-@keyframes float {
-  50% { transform: translateY(-12px); }
-}
-
-.subtitle {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 11px;
-  margin: 20px 0;
-}
-
-h1 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(36px,8vw,75px);
-  line-height: 1.2;
-  background: linear-gradient(90deg,#c18b32,#fff2bf,#d9a743);
-  background-size: 200%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: shine 4s linear infinite;
-}
-
-@keyframes shine {
-  to { background-position: 200%; }
-}
-
-h2 {
-  font-family: 'Cinzel', serif;
-  color: #ffe6a1;
-  font-size: clamp(18px,4vw,29px);
-  margin: 20px 0;
-}
-
-.message {
-  max-width: 580px;
-  margin: 25px auto;
-  color: #d5deef;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 2.1;
-}
-
-.year {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(70px,14vw,115px);
-  font-weight: 800;
-  color: var(--gold);
-  text-shadow: 0 0 35px rgba(255,195,70,.5);
-  animation: pulse 2.5s infinite alternate;
-}
-
-@keyframes pulse {
-  to { transform: scale(1.04); }
-}
-
-/* COUNTDOWN */
-
-.countdown-title {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 11px;
-  margin: 20px 0;
-}
-
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.time-box {
-  min-width: 68px;
-  padding: 13px 10px;
-  border: 1px solid rgba(255,215,120,.35);
-  border-radius: 12px;
-  background: rgba(255,255,255,.04);
-}
-
-.time-box strong {
-  display: block;
-  color: var(--gold);
-  font-size: 25px;
-}
-
-.time-box span {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #aab5c9;
-}
-
-/* BUTTONS */
-
-.buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 35px 0;
-}
-
-.action-btn {
-  padding: 14px 24px;
-  border-radius: 40px;
-  border: 1px solid var(--gold);
-  background: linear-gradient(120deg,#fce5a5,#bc842c);
-  color: #111827;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.action-btn:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 25px rgba(255,215,120,.4);
-}
-
-.action-btn.secondary {
-  color: var(--gold);
-  background: transparent;
-}
-
-/* SANTA GREETING */
-
-#santaMessage {
-  position: fixed;
-  z-index: 25;
-  top: 50%;
-  left: 50%;
-  width: min(90%,400px);
-  padding: 35px 25px;
-  text-align: center;
-  border: 1px solid gold;
-  border-radius: 25px;
-  background: linear-gradient(145deg,#17294b,#050817);
-  box-shadow: 0 0 60px rgba(255,215,120,.4);
-  transform: translate(-50%,-40%) scale(.5);
-  opacity: 0;
-  visibility: hidden;
-  transition: .7s ease;
-}
-
-#santaMessage.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%,-50%) scale(1);
-}
-
-.santa-icon {
-  font-size: 75px;
-  animation: float 2s infinite;
-}
-
-#santaMessage h2 {
-  color: gold;
-  font-size: 30px;
-}
-
-#santaMessage h3 {
-  font-family: 'Cinzel',serif;
-  margin: 12px 0;
-}
-
-#santaMessage p {
-  color: #dce4f2;
-  line-height: 1.9;
-  font-size: 13px;
-}
-
-#santaMessage button {
-  margin-top: 22px;
-  padding: 13px 22px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(120deg,#ffe9a5,#bd862d);
-  font-weight: 700;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid rgba(255,255,255,.1);
-  padding-top: 25px;
-  margin-top: 30px;
-  color: #9ba8be;
-  font-size: 10px;
-  letter-spacing: 3px;
-  line-height: 2.5;
-}
-
-footer strong { color: var(--gold); }
-
-@media(max-width:600px) {
-  main { padding: 90px 12px 30px; }
-  .card { padding: 35px 17px; }
-  .logo { letter-spacing: 4px; }
-  .message { font-size: 12px; }
-  .subtitle { letter-spacing: 2px; }
-  .action-btn { width: 100%; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A cinematic Christmas and New Year greeting from TRAP GAD.">
+  <title>TRAP GAD | The Holiday Experience</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+
+    :root {
+      --ink: #07111f;
+      --ink-deep: #030712;
+      --ivory: #fffaf0;
+      --gold: #dcbf78;
+      --gold-bright: #f2dda6;
+      --gold-muted: #a98a55;
+      --line: rgba(220, 191, 120, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(39, 80, 112, 0.32), transparent 28rem),
+        radial-gradient(circle at 12% 75%, rgba(120, 93, 48, 0.12), transparent 24rem),
+        linear-gradient(145deg, #091827 0%, var(--ink) 48%, var(--ink-deep) 100%);
+      font-family: "Manrope", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+    }
+
+    #canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      box-shadow: inset 0 0 180px 40px rgba(0, 0, 0, 0.72);
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(218, 189, 120, 0.12), transparent 18rem),
+        linear-gradient(145deg, #0b1a2a, #030710);
+      transition: opacity 1.1s ease, visibility 1.1s ease;
+    }
+
+    .intro::before {
+      content: none;
+    }
+
+    .intro.is-hidden {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro__content {
+      position: relative;
+      animation: introReveal 1.8s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .luxury-tree {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .luxury-tree__glow {
+      position: absolute;
+      left: 48%;
+      top: 44%;
+      width: min(42vw, 520px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 221, 166, 0.12), transparent 68%);
+      filter: blur(8px);
+      animation: treeGlow 4s ease-in-out infinite;
+    }
+
+    .luxury-tree__svg {
+      position: relative;
+      z-index: 2;
+      width: min(43vw, 520px);
+      height: min(72vh, 720px);
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.5));
+    }
+
+    .tree-wire {
+      fill: none;
+      stroke: rgba(242, 221, 166, 0.72);
+      stroke-width: 1.4;
+      stroke-dasharray: 5 7;
+      animation: wireShimmer 5s linear infinite;
+    }
+
+    .tree-star {
+      fill: #fff8d8;
+      filter: drop-shadow(0 0 10px #f2dda6);
+      transform-origin: center;
+      animation: starPulse 2.2s ease-in-out infinite;
+    }
+
+    .tree-light {
+      fill: #fff9df;
+      filter: drop-shadow(0 0 5px #f2dda6);
+      animation: lightTwinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .tree-light:nth-of-type(3n) {
+      animation-delay: 0.6s;
+      fill: #dcbf78;
+    }
+
+    .tree-light:nth-of-type(4n) {
+      animation-delay: 1.1s;
+    }
+
+    .luxury-year {
+      position: absolute;
+      z-index: 4;
+      left: 8%;
+      bottom: 5%;
+      color: #f1d99a;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(76px, 9vw, 150px);
+      font-weight: 700;
+      line-height: 0.8;
+      letter-spacing: 0.02em;
+      text-shadow:
+        0 2px 0 #b49356,
+        0 8px 12px rgba(0, 0, 0, 0.72),
+        0 0 34px rgba(242, 221, 166, 0.22);
+      animation: yearArrival 2s 0.5s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .luxury-year::after {
+      content: "2027";
+      position: absolute;
+      left: 0;
+      top: 112%;
+      width: 100%;
+      color: rgba(242, 221, 166, 0.12);
+      transform: scaleY(-0.38);
+      transform-origin: top;
+      filter: blur(2px);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 72%);
+    }
+
+    .luxury-message {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8vh 7vw 8vh 2vw;
+      text-align: right;
+    }
+
+    .luxury-message__brand {
+      position: absolute;
+      top: 5.5%;
+      right: 7vw;
+      color: rgba(255, 250, 240, 0.72);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.44em;
+      text-transform: uppercase;
+    }
+
+    .luxury-message__rule {
+      width: 74px;
+      height: 1px;
+      margin: 0 0 30px auto;
+      background: linear-gradient(90deg, transparent, var(--gold-bright));
+    }
+
+    .luxury-message h2 {
+      color: #e8ca82;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(58px, 7.2vw, 112px);
+      font-weight: 600;
+      line-height: 0.78;
+      letter-spacing: -0.02em;
+      text-shadow: 0 12px 38px rgba(220, 191, 120, 0.16);
+      text-transform: uppercase;
+    }
+
+    .luxury-message h2 span {
+      display: block;
+      margin-top: 22px;
+      color: #fff7dc;
+      font-size: 0.38em;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .luxury-message__and {
+      margin: 24px 0 18px;
+      color: rgba(255, 250, 240, 0.56);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(18px, 2vw, 28px);
+      font-style: italic;
+      letter-spacing: 0.28em;
+    }
+
+    .luxury-message h3 {
+      color: #e9ce90;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(28px, 3.5vw, 52px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .luxury-message .enter-button {
+      align-self: flex-end;
+      margin-top: 42px;
+      min-width: 220px;
+      background: transparent;
+      color: var(--gold-bright);
+    }
+
+    .luxury-message .enter-button:hover,
+    .luxury-message .enter-button:focus-visible {
+      background: var(--gold-bright);
+      color: #101722;
+    }
+
+    .monogram {
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 28px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold-bright);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -4px;
+      box-shadow: 0 0 60px rgba(220, 191, 120, 0.14);
+      animation: monogramGlow 3s ease-in-out infinite;
+    }
+
+    .intro__kicker,
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+    }
+
+    .intro__title {
+      margin: 12px 0 16px;
+      color: var(--ivory);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(52px, 9vw, 88px);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+    }
+
+    .intro__rule {
+      width: 56px;
+      height: 1px;
+      margin: 26px auto;
+      background: var(--gold);
+    }
+
+    .enter-button {
+      min-width: 218px;
+      padding: 15px 24px;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      color: var(--gold-bright);
+      background: rgba(5, 7, 20, 0.42);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: 0.35s ease;
+      animation: enterGlow 2.8s ease-in-out infinite;
+    }
+
+    .enter-button:hover,
+    .enter-button:focus-visible {
+      background: #fff3c9;
+      box-shadow: 0 12px 35px rgba(220, 191, 120, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .garland {
+      position: fixed;
+      z-index: 8;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      pointer-events: none;
+      border-top: 1px solid rgba(220, 191, 120, 0.5);
+      opacity: 0.8;
+    }
+
+    .garland::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 38px,
+        var(--gold) 39px,
+        var(--gold) 40px,
+        transparent 41px,
+        transparent 76px
+      );
+      clip-path: polygon(0 0, 100% 0, 100% 18%, 97% 45%, 94% 18%, 91% 45%, 88% 18%, 85% 45%, 82% 18%, 79% 45%, 76% 18%, 73% 45%, 70% 18%, 67% 45%, 64% 18%, 61% 45%, 58% 18%, 55% 45%, 52% 18%, 49% 45%, 46% 18%, 43% 45%, 40% 18%, 37% 45%, 34% 18%, 31% 45%, 28% 18%, 25% 45%, 22% 18%, 19% 45%, 16% 18%, 13% 45%, 10% 18%, 7% 45%, 4% 18%, 0 45%);
+    }
+
+    main {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 70px 20px 44px;
+    }
+
+    .card {
+      position: relative;
+      width: min(900px, 100%);
+      min-height: 620px;
+      display: grid;
+      align-content: center;
+      padding: 58px clamp(24px, 7vw, 78px);
+      text-align: center;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.035), transparent 28%),
+        rgba(5, 13, 24, 0.78);
+      box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .card::before {
+      top: 12px;
+      left: 12px;
+      border-top: 1px solid var(--gold-muted);
+      border-left: 1px solid var(--gold-muted);
+    }
+
+    .card::after {
+      right: 12px;
+      bottom: 12px;
+      border-right: 1px solid var(--gold-muted);
+      border-bottom: 1px solid var(--gold-muted);
+    }
+
+    .card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    .brand {
+      color: var(--gold-bright);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+      animation: letterReveal 1.4s 0.25s ease both;
+    }
+
+    .ornament {
+      width: 5px;
+      height: 5px;
+      margin: 24px auto;
+      transform: rotate(45deg);
+      border: 1px solid var(--gold);
+      box-shadow:
+        -18px 0 0 -2px var(--gold-muted),
+        18px 0 0 -2px var(--gold-muted);
+      animation: ornamentSpin 7s linear infinite;
+    }
+
+    h1 {
+      color: var(--ivory);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(54px, 6.5vw, 84px);
+      font-weight: 600;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      animation: greetingReveal 1.3s 0.45s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 14px;
+      color: var(--gold-bright);
+      font-size: 0.44em;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 28px rgba(220, 191, 120, 0.12);
+    }
+
+    .message {
+      max-width: 500px;
+      margin: 28px 0 20px;
+      color: rgba(255, 250, 240, 0.72);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(17px, 2.4vw, 21px);
+      line-height: 1.65;
+    }
+
+    .year-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 6px 0 18px;
+    }
+
+    .year-block::before,
+    .year-block::after {
+      content: "";
+      width: min(100px, 12vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-muted));
+    }
+
+    .year-block::after {
+      transform: rotate(180deg);
+    }
+
+    .year {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(66px, 11vw, 108px);
+      font-weight: 600;
+      line-height: 0.9;
+      text-shadow: 0 12px 44px rgba(220, 191, 120, 0.12);
+      animation: yearPulse 4s ease-in-out infinite;
+    }
+
+    .countdown-heading {
+      margin: 18px 0 12px;
+      color: var(--gold-muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 72px);
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .time-unit {
+      min-height: 66px;
+      display: grid;
+      align-content: center;
+      border-left: 1px solid var(--line);
+    }
+
+    .time-unit:first-child {
+      border-left: 0;
+    }
+
+    .time-unit strong {
+      color: var(--ivory);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .time-unit span {
+      margin-top: 7px;
+      color: rgba(255, 250, 240, 0.42);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .action-button {
+      min-height: 44px;
+      padding: 0 18px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: 0.25s ease;
+    }
+
+    .action-button.primary {
+      border-color: var(--gold);
+      color: #101722;
+      background: var(--gold-bright);
+    }
+
+    .action-button:hover,
+    .action-button:focus-visible {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      width: 100%;
+      color: rgba(255, 250, 240, 0.28);
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      right: 20px;
+      bottom: 20px;
+      max-width: calc(100% - 40px);
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--ivory);
+      background: rgba(5, 13, 24, 0.96);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.35s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes introReveal {
+      from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes referenceReveal {
+      from { opacity: 0; filter: brightness(0.35) blur(10px); }
+      to { opacity: 1; filter: brightness(1) blur(0); }
+    }
+
+    @keyframes referenceDrift {
+      0% { background-size: cover; background-position: center 50%; }
+      100% { background-size: 104%; background-position: center 54%; }
+    }
+
+    @keyframes lightSweep {
+      0%, 18% { left: -35%; opacity: 0; }
+      38% { opacity: 1; }
+      64%, 100% { left: 125%; opacity: 0; }
+    }
+
+    @keyframes enterGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(242, 221, 166, 0); transform: translateY(0); }
+      50% { box-shadow: 0 12px 34px rgba(242, 221, 166, 0.20); transform: translateY(-3px); }
+    }
+
+    @keyframes monogramGlow {
+      0%, 100% { box-shadow: 0 0 38px rgba(220, 191, 120, 0.10); }
+      50% { box-shadow: 0 0 70px rgba(220, 191, 120, 0.28); }
+    }
+
+    @keyframes letterReveal {
+      from { opacity: 0; letter-spacing: 0.4em; }
+      to { opacity: 1; letter-spacing: 0.22em; }
+    }
+
+    @keyframes ornamentSpin {
+      0%, 100% { transform: rotate(45deg) scale(1); }
+      50% { transform: rotate(225deg) scale(1.18); }
+    }
+
+    @keyframes greetingReveal {
+      from { opacity: 0; filter: blur(10px); transform: translateY(18px); }
+      to { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+
+    @keyframes yearPulse {
+      0%, 100% { opacity: 0.88; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.035); text-shadow: 0 12px 54px rgba(220, 191, 120, 0.28); }
+    }
+
+    @keyframes treeGlow {
+      0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.94); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    @keyframes wireShimmer {
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes lightTwinkle {
+      from { opacity: 0.42; transform: scale(0.72); transform-origin: center; }
+      to { opacity: 1; transform: scale(1.35); transform-origin: center; }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(0.92) rotate(-2deg); }
+      50% { transform: scale(1.12) rotate(2deg); }
+    }
+
+    @keyframes yearArrival {
+      from { opacity: 0; transform: translateY(25px) scale(0.92); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @media (max-width: 640px) {
+      .intro__content {
+        grid-template-columns: 1fr;
+      }
+
+      .luxury-tree {
+        position: absolute;
+        inset: 0;
+        min-height: 100vh;
+        opacity: 0.78;
+      }
+
+      .luxury-tree__svg {
+        width: min(72vw, 390px);
+        height: min(65vh, 580px);
+      }
+
+      .luxury-year {
+        left: 7%;
+        bottom: 4%;
+        font-size: clamp(60px, 20vw, 92px);
+      }
+
+      .luxury-message {
+        justify-content: flex-end;
+        padding: 9vh 22px 15vh;
+        text-align: center;
+        background: linear-gradient(to bottom, rgba(5, 7, 9, 0.18), rgba(5, 7, 9, 0.82));
+      }
+
+      .luxury-message__brand {
+        top: 4%;
+        right: 50%;
+        transform: translateX(50%);
+        white-space: nowrap;
+      }
+
+      .luxury-message__rule {
+        margin: 0 auto 22px;
+      }
+
+      .luxury-message h2 {
+        font-size: clamp(48px, 15vw, 72px);
+      }
+
+      .luxury-message h3 {
+        font-size: clamp(24px, 7vw, 38px);
+      }
+
+      .luxury-message .enter-button {
+        align-self: center;
+        margin-top: 28px;
+      }
+
+      main {
+        align-items: start;
+        padding: 48px 12px 32px;
+      }
+
+      .card {
+        min-height: calc(100vh - 80px);
+        padding: 44px 18px 38px;
+      }
+
+      h1 {
+        font-size: clamp(48px, 16vw, 68px);
+      }
+
+      .message {
+        margin-top: 24px;
+        font-size: 17px;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(4, minmax(54px, 72px));
+      }
+
+      .time-unit strong {
+        font-size: 25px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .action-button {
+        width: 100%;
+        padding: 0 8px;
+        font-size: 9px;
+      }
+
+      footer {
+        bottom: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="vignette"></div>
+  <canvas id="canvas" aria-hidden="true"></canvas>
 
-<div class="background"></div>
-<canvas id="canvas"></canvas>
-
-<!-- CINEMATIC INTRO -->
-<section id="intro">
-  <div class="intro-content">
-    <div class="crown">👑</div>
-    <div class="intro-logo">TRAP GAD</div>
-    <div class="intro-subtitle">PRESENTS • CHRISTMAS 2026</div>
-    <button class="enter-btn" onclick="enterWebsite()">
-      ENTER EXPERIENCE ✨
-    </button>
-  </div>
-</section>
-
-<!-- LIGHTS -->
-<div class="lights">
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-</div>
-
-<!-- SANTA FLYING -->
-<div id="santaFlight">
-  <div class="santa-sleigh">🦌 🦌 🛷 🎅 🎁</div>
-</div>
-
-<!-- SANTA MESSAGE -->
-<div id="santaMessage">
-  <div class="santa-icon">🎅</div>
-  <h2>HO! HO! HO!</h2>
-  <h3>MERRY CHRISTMAS!</h3>
-  <p>
-    Santa has arrived! 🎄<br>
-    Sending love, joy and happiness from TRAP GAD.
-  </p>
-  <button onclick="closeSanta()">LET'S CELEBRATE ✨</button>
-</div>
-
-<!-- MAIN GREETING -->
-<main>
-<section class="card" id="card">
-
-  <div class="logo">TRAP GAD</div>
-  <div class="divider"></div>
-  <div class="tree">🎄</div>
-
-  <div class="subtitle">A SPECIAL MESSAGE FROM TRAP GAD</div>
-
-  <h1>Merry Christmas!</h1>
-  <h2>And A Happy New Year 🎆</h2>
-
-  <div class="divider"></div>
-
-  <p class="message">
-    May this beautiful Christmas season bring you
-    endless happiness, peace, love and countless blessings.
-
-    Thank you for being part of this journey.
-
-    As we welcome a new year, may your dreams become
-    reality, your efforts bring success, and your
-    life be filled with unforgettable memories.
-
-    Keep shining. Keep winning. Keep believing.
-  </p>
-
-  <div class="year">2027</div>
-
-  <div class="countdown-title" id="countdownTitle">
-    COUNTDOWN TO THE NEW YEAR
-  </div>
-
-  <div class="countdown" id="countdown">
-    <div class="time-box">
-      <strong id="days">00</strong><span>DAYS</span>
+  <section class="intro" id="intro" aria-label="Opening screen">
+    <div class="intro__content">
+      <div class="monogram" aria-hidden="true">TG</div>
+      <div class="intro__kicker">The Holiday Experience</div>
+      <h2 class="intro__title">TRAP GAD</h2>
+      <div class="intro__rule"></div>
+      <button class="enter-button" id="enterButton" type="button">Enter Experience</button>
     </div>
-    <div class="time-box">
-      <strong id="hours">00</strong><span>HOURS</span>
-    </div>
-    <div class="time-box">
-      <strong id="minutes">00</strong><span>MINUTES</span>
-    </div>
-    <div class="time-box">
-      <strong id="seconds">00</strong><span>SECONDS</span>
-    </div>
-  </div>
+  </section>
 
-  <div class="buttons">
-    <button class="action-btn" onclick="celebrate()">
-      🎉 Celebrate
-    </button>
+  <main>
+    <section class="card" id="card" aria-labelledby="greetingTitle">
+      <div class="brand">TRAP GAD</div>
+      <div class="ornament" aria-hidden="true"></div>
 
-    <button class="action-btn secondary" id="musicBtn"
-      onclick="toggleMusic()">
-      ♫ Play Music
-    </button>
+      <p class="eyebrow">A message for the season</p>
+      <h1 id="greetingTitle">
+        Merry Christmas
+        <span>&amp; a prosperous New Year</span>
+      </h1>
 
-    <button class="action-btn secondary" onclick="shareGreeting()">
-      ↗ Share Greeting
-    </button>
+      <p class="message">
+        May this season bring peace to your heart, warmth to your home,
+        and renewed purpose to every dream you carry forward.
+      </p>
 
-    <button class="action-btn secondary" onclick="launchSanta()">
-      🎅 Call Santa
-    </button>
-  </div>
+      <div class="year-block" aria-label="Year 2027">
+        <div class="year" id="nextYear">2027</div>
+      </div>
 
-  <footer>
-    MADE WITH ❤️ BY <strong>TRAP GAD</strong><br>
-    SPREADING LOVE • JOY • HAPPINESS<br>
-    © 2026 TRAP GAD. ALL RIGHTS RESERVED.
-  </footer>
+      <p class="countdown-heading" id="countdownHeading">Countdown to midnight</p>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="time-unit"><strong id="days">00</strong><span>DAYS</span></div>
+        <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
+        <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
 
-</section>
-</main>
+      <div class="actions" aria-label="Greeting actions">
+        <button class="action-button" id="musicButton" type="button" aria-pressed="false">Play Music</button>
+        <button class="action-button" id="shareButton" type="button">Share</button>
+      </div>
 
-<script>
+      <footer>With gratitude, celebration and best wishes &nbsp;·&nbsp; TRAP GAD &nbsp;·&nbsp; 2026</footer>
+    </section>
+  </main>
 
-/* ENTER EXPERIENCE */
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-function enterWebsite() {
-  document.getElementById("intro").classList.add("hide");
+  <script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canvas = document.getElementById("canvas");
+    const context = canvas.getContext("2d");
+    let width;
+    let height;
+    let snow = [];
+    let particles = [];
 
-  setTimeout(() => {
-    document.getElementById("card").classList.add("show");
-  }, 300);
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  celebrate();
-
-  setTimeout(launchSanta, 1000);
-}
-
-/* SANTA ANIMATION */
-
-function launchSanta() {
-  const santa = document.getElementById("santaFlight");
-  const message = document.getElementById("santaMessage");
-
-  santa.classList.remove("fly");
-  void santa.offsetWidth;
-  santa.classList.add("fly");
-
-  setTimeout(() => {
-    message.classList.add("show");
-    celebrate();
-  }, 3000);
-}
-
-function closeSanta() {
-  document.getElementById("santaMessage").classList.remove("show");
-  celebrate();
-}
-
-/* SNOW AND FIREWORKS */
-
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-
-let W, H;
-let snow = [];
-let particles = [];
-
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  W = window.innerWidth;
-  H = window.innerHeight;
-
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  canvas.style.width = W + "px";
-  canvas.style.height = H + "px";
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  snow = Array.from({length:100}, () => ({
-    x:Math.random()*W,
-    y:Math.random()*H,
-    r:Math.random()*2.5+.5,
-    speed:Math.random()*1.3+.4,
-    drift:Math.random()*.8-.4
-  }));
-}
-
-window.addEventListener("resize", resize);
-resize();
-
-function createFirework(x,y) {
-  const colors = [
-    "#ffd778","#ffffff","#ff4242",
-    "#63dfff","#b68aff"
-  ];
-
-  for(let i=0;i<65;i++) {
-    const angle = Math.random()*Math.PI*2;
-    const speed = Math.random()*4+1;
-
-    particles.push({
-      x,y,
-      vx:Math.cos(angle)*speed,
-      vy:Math.sin(angle)*speed,
-      life:1,
-      color:colors[Math.floor(Math.random()*colors.length)]
-    });
-  }
-}
-
-function animate() {
-  ctx.clearRect(0,0,W,H);
-
-  snow.forEach(s => {
-    ctx.fillStyle="rgba(255,255,255,.8)";
-    ctx.beginPath();
-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fill();
-
-    s.y+=s.speed;
-    s.x+=s.drift;
-
-    if(s.y>H) {
-      s.y=-5;
-      s.x=Math.random()*W;
+      const count = reducedMotion ? 25 : Math.min(120, Math.floor(width / 10));
+      snow = Array.from({ length: count }, () => createSnowflake(true));
     }
 
-    if(s.x>W) s.x=0;
-    if(s.x<0) s.x=W;
-  });
+    function createSnowflake(randomY = false) {
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -8,
+        radius: Math.random() * 1.8 + 0.35,
+        speed: Math.random() * 0.75 + 0.25,
+        drift: Math.random() * 0.6 - 0.3,
+        opacity: Math.random() * 0.55 + 0.25
+      };
+    }
 
-  for(let i=particles.length-1;i>=0;i--) {
-    const p=particles[i];
+    function createFirework(x = Math.random() * width, y = Math.random() * height * 0.58) {
+      if (reducedMotion) return;
 
-    ctx.globalAlpha=Math.max(0,p.life);
-    ctx.fillStyle=p.color;
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,2,0,Math.PI*2);
-    ctx.fill();
+      const colors = ["#f2dda6", "#ffffff", "#dcbf78", "#a9c9d8", "#c08d72"];
+      for (let i = 0; i < 64; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.2 + 1.2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.012 + 0.012,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
 
-    p.x+=p.vx;
-    p.y+=p.vy;
-    p.vy+=.035;
-    p.vx*=.99;
-    p.life-=.015;
+    function animate() {
+      context.clearRect(0, 0, width, height);
 
-    if(p.life<=0) particles.splice(i,1);
-  }
+      snow.forEach((flake, index) => {
+        context.globalAlpha = flake.opacity;
+        context.fillStyle = "#ffffff";
+        context.beginPath();
+        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fill();
 
-  ctx.globalAlpha=1;
-  requestAnimationFrame(animate);
-}
+        flake.y += flake.speed;
+        flake.x += flake.drift;
 
-animate();
+        if (flake.y > height + 8) snow[index] = createSnowflake(false);
+        if (flake.x > width + 8) flake.x = -8;
+        if (flake.x < -8) flake.x = width + 8;
+      });
 
-/* AUTOMATIC FIREWORKS */
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const particle = particles[i];
+        context.globalAlpha = Math.max(0, particle.life);
+        context.fillStyle = particle.color;
+        context.beginPath();
+        context.arc(particle.x, particle.y, 1.7, 0, Math.PI * 2);
+        context.fill();
 
-function automaticFireworks() {
-  if(document.hidden) return;
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vx *= 0.985;
+        particle.vy = particle.vy * 0.985 + 0.035;
+        particle.life -= particle.decay;
+        if (particle.life <= 0) particles.splice(i, 1);
+      }
 
-  createFirework(
-    Math.random()*W,
-    Math.random()*H*.55
-  );
-}
+      context.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
 
-setInterval(automaticFireworks,2600);
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    animate();
 
-/* CELEBRATION */
+    let musicContext;
+    let musicTimer;
+    let musicPlaying = false;
+    let noteIndex = 0;
+    const melody = [
+      392.00, 523.25, 523.25, 587.33, 523.25, 493.88, 440.00,
+      392.00, 392.00, 440.00, 440.00, 493.88, 440.00, 392.00, 349.23,
+      392.00, 523.25, 523.25, 523.25, 493.88, 493.88, 523.25, 493.88, 440.00,
+      392.00, 523.25, 523.25, 587.33, 523.25, 493.88, 440.00,
+      392.00, 392.00, 440.00, 440.00, 493.88, 440.00, 392.00, 349.23,
+      392.00, 523.25, 523.25, 523.25, 493.88, 493.88, 523.25, 493.88, 440.00
+    ];
 
-function celebrate() {
-  for(let i=0;i<6;i++) {
-    setTimeout(() => {
-      createFirework(
-        Math.random()*W,
-        Math.random()*H*.65
-      );
-    },i*250);
-  }
-}
+    function playChime() {
+      if (!musicContext) return;
+      const oscillator = musicContext.createOscillator();
+      const gain = musicContext.createGain();
+      const now = musicContext.currentTime;
 
-/* NEW YEAR COUNTDOWN */
+      oscillator.type = "sine";
+      oscillator.frequency.value = melody[noteIndex++ % melody.length];
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+      oscillator.connect(gain);
+      gain.connect(musicContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.4);
+    }
 
-function updateCountdown() {
-  const target = new Date(2027,0,1,0,0,0);
-  const diff = target-new Date();
+    async function toggleMusic() {
+      const button = document.getElementById("musicButton");
+      if (!musicContext) {
+        musicContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
 
-  if(diff<=0) {
-    document.getElementById("countdownTitle").textContent =
-      "🎉 HAPPY NEW YEAR 2027! 🎉";
+      if (musicPlaying) {
+        clearInterval(musicTimer);
+        await musicContext.suspend();
+        musicPlaying = false;
+        button.textContent = "Play Music";
+        button.setAttribute("aria-pressed", "false");
+      } else {
+        await musicContext.resume();
+        musicPlaying = true;
+        playChime();
+        musicTimer = setInterval(playChime, 420);
+        button.textContent = "Pause Music";
+        button.setAttribute("aria-pressed", "true");
+      }
+    }
 
-    document.getElementById("countdown").style.display="none";
-    return;
-  }
+    function celebrate() {
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => createFirework(
+          60 + Math.random() * (width - 120),
+          80 + Math.random() * height * 0.48
+        ), i * 220);
+      }
+    }
 
-  const values = {
-    days:Math.floor(diff/86400000),
-    hours:Math.floor(diff/3600000)%24,
-    minutes:Math.floor(diff/60000)%60,
-    seconds:Math.floor(diff/1000)%60
-  };
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
+    }
 
-  Object.entries(values).forEach(([id,value]) => {
-    document.getElementById(id).textContent =
-      String(value).padStart(2,"0");
-  });
-}
+    async function shareGreeting() {
+      const shareData = {
+        title: "TRAP GAD | Christmas & New Year",
+        text: "Merry Christmas and a Happy New Year 2027 from TRAP GAD.",
+        url: window.location.href
+      };
 
-updateCountdown();
-setInterval(updateCountdown,1000);
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(shareData.text + "\n" + shareData.url);
+          showToast("Greeting copied to clipboard");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") showToast("Sharing is unavailable");
+      }
+    }
 
-/* SYNTHESIZED FESTIVE CHIMES */
+    function updateCountdown() {
+      const now = new Date();
+      const nextYear = now.getFullYear() + 1;
+      const target = new Date(nextYear, 0, 1, 0, 0, 0);
+      document.getElementById("nextYear").textContent = nextYear;
+      let difference = target - now;
 
-let audioContext;
-let musicTimer;
-let playing=false;
-let noteIndex=0;
+      if (difference <= 0) {
+        document.getElementById("countdownHeading").textContent = "Happy New Year";
+        document.getElementById("countdown").style.display = "none";
+        return;
+      }
 
-const melody=[
-  523.25,659.25,783.99,659.25,
-  587.33,698.46,880,783.99
-];
+      const values = {
+        days: Math.floor(difference / 86400000),
+        hours: Math.floor(difference / 3600000) % 24,
+        minutes: Math.floor(difference / 60000) % 60,
+        seconds: Math.floor(difference / 1000) % 60
+      };
 
-function playChime() {
-  const oscillator=audioContext.createOscillator();
-  const gain=audioContext.createGain();
+      Object.entries(values).forEach(([id, value]) => {
+        document.getElementById(id).textContent = String(value).padStart(2, "0");
+      });
+    }
 
-  oscillator.type="sine";
-  oscillator.frequency.value=melody[noteIndex++%melody.length];
+    document.getElementById("enterButton").addEventListener("click", () => {
+      document.getElementById("intro").classList.add("is-hidden");
+      setTimeout(() => document.getElementById("card").classList.add("is-visible"), 180);
+      celebrate();
+    });
 
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
+    document.getElementById("musicButton").addEventListener("click", toggleMusic);
+    document.getElementById("shareButton").addEventListener("click", shareGreeting);
 
-  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.07,audioContext.currentTime+.05);
-  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.8);
-
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime+.85);
-}
-
-async function toggleMusic() {
-  const btn=document.getElementById("musicBtn");
-
-  if(!audioContext) {
-    audioContext=new(
-      window.AudioContext||window.webkitAudioContext
-    )();
-  }
-
-  if(playing) {
-    clearInterval(musicTimer);
-    await audioContext.suspend();
-    playing=false;
-    btn.textContent="♫ Play Music";
-  } else {
-    await audioContext.resume();
-    playing=true;
-    playChime();
-    musicTimer=setInterval(playChime,850);
-    btn.textContent="♫ Pause Music";
-  }
-}
-
-/* WHATSAPP SHARING */
-
-async function shareGreeting() {
-  const message =
-    "🎄 TRAP GAD wishes you a Merry Christmas and a Happy New Year 2027! 🎆❤️";
-
-  const url=window.location.href;
-
-  const whatsapp="https://wa.me/?text="+
-    encodeURIComponent(message+"\n"+url);
-
-  window.open(whatsapp,"_blank");
-}
-
-</script>
-
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    setTimeout(() => celebrate(), 1800);
+  </script>
 </body>
 </html>
+
