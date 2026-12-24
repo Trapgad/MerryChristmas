@@ -12,13 +12,13 @@
     @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
 
     :root {
-      --ink: #07111f;
-      --ink-deep: #030712;
-      --ivory: #fffaf0;
-      --gold: #dcbf78;
-      --gold-bright: #f2dda6;
+      --ink: #0b1d36;
+      --ink-deep: #040f2c;
+      --ivory: #9c814a;
+      --gold: #f1cb69;
+      --gold-bright: #807048;
       --gold-muted: #a98a55;
-      --line: rgba(220, 191, 120, 0.24);
+      --line: rgba(102, 79, 20, 0.377);
     }
 
     * {
@@ -299,6 +299,7 @@
       font-weight: 600;
       letter-spacing: 0.38em;
       text-transform: uppercase;
+      text-align: center;
     }
 
     .intro__title {
@@ -439,7 +440,7 @@
       font-size: clamp(28px, 5vw, 42px);
       font-weight: 600;
       letter-spacing: 0.22em;
-      text-indent: 0.22em;
+      text-align: center;
       text-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
       animation: letterReveal 1.4s 0.25s ease both;
     }
@@ -457,6 +458,8 @@
     }
 
     h1 {
+      width: 100%;
+      text-align: center;
       color: var(--ivory);
       font-family: "Cormorant Garamond", serif;
       font-size: clamp(54px, 6.5vw, 84px);
@@ -479,7 +482,7 @@
 
     .message {
       max-width: 500px;
-      margin: 28px 0 20px;
+      margin: 28px auto 20px;
       color: rgba(255, 250, 240, 0.72);
       font-family: "Cormorant Garamond", serif;
       font-size: clamp(17px, 2.4vw, 21px);
@@ -867,7 +870,6 @@
       </div>
 
       <div class="actions" aria-label="Greeting actions">
-        <button class="action-button" id="musicButton" type="button" aria-pressed="false">Play Music</button>
         <button class="action-button" id="shareButton" type="button">Share</button>
       </div>
 
@@ -972,58 +974,6 @@
     resizeCanvas();
     animate();
 
-    let musicContext;
-    let musicTimer;
-    let musicPlaying = false;
-    let noteIndex = 0;
-    const melody = [
-      392.00, 523.25, 523.25, 587.33, 523.25, 493.88, 440.00,
-      392.00, 392.00, 440.00, 440.00, 493.88, 440.00, 392.00, 349.23,
-      392.00, 523.25, 523.25, 523.25, 493.88, 493.88, 523.25, 493.88, 440.00,
-      392.00, 523.25, 523.25, 587.33, 523.25, 493.88, 440.00,
-      392.00, 392.00, 440.00, 440.00, 493.88, 440.00, 392.00, 349.23,
-      392.00, 523.25, 523.25, 523.25, 493.88, 493.88, 523.25, 493.88, 440.00
-    ];
-
-    function playChime() {
-      if (!musicContext) return;
-      const oscillator = musicContext.createOscillator();
-      const gain = musicContext.createGain();
-      const now = musicContext.currentTime;
-
-      oscillator.type = "sine";
-      oscillator.frequency.value = melody[noteIndex++ % melody.length];
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
-      oscillator.connect(gain);
-      gain.connect(musicContext.destination);
-      oscillator.start(now);
-      oscillator.stop(now + 0.4);
-    }
-
-    async function toggleMusic() {
-      const button = document.getElementById("musicButton");
-      if (!musicContext) {
-        musicContext = new (window.AudioContext || window.webkitAudioContext)();
-      }
-
-      if (musicPlaying) {
-        clearInterval(musicTimer);
-        await musicContext.suspend();
-        musicPlaying = false;
-        button.textContent = "Play Music";
-        button.setAttribute("aria-pressed", "false");
-      } else {
-        await musicContext.resume();
-        musicPlaying = true;
-        playChime();
-        musicTimer = setInterval(playChime, 420);
-        button.textContent = "Pause Music";
-        button.setAttribute("aria-pressed", "true");
-      }
-    }
-
     function celebrate() {
       for (let i = 0; i < 7; i++) {
         setTimeout(() => createFirework(
@@ -1091,7 +1041,6 @@
       celebrate();
     });
 
-    document.getElementById("musicButton").addEventListener("click", toggleMusic);
     document.getElementById("shareButton").addEventListener("click", shareGreeting);
 
     updateCountdown();
